@@ -1,0 +1,32 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+terraform.tfvars
+.terraform.lock.hcl
+
+# Credentials and secrets
+*.pem
+*.key
+.env
+*.env
+
+# Backups
+backups/
+*.tar.gz
+
+# Game data
+data/
+
+# IDE and OS
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

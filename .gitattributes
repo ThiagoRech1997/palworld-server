@@ -1,0 +1,13 @@
+# Handle line endings automatically for files detected as text
+* text=auto
+
+# Force bash scripts to use LF
+*.sh text eol=lf
+
+# Force batch scripts to use CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary files
+*.tar.gz binary
+*.zip binary

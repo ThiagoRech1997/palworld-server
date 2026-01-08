@@ -1,0 +1,21 @@
+# Palworld Server - Terraform Variables
+# Copy this file to terraform.tfvars and fill in your values
+
+# VPS Connection Settings
+server_ip            = "YOUR_VPS_IP"
+ssh_user             = "palworld"
+ssh_private_key_path = "~/.ssh/palworld_rsa"
+
+# Server Identity
+server_name     = "Meu Servidor Palworld"
+server_password = "YOUR_SERVER_PASSWORD"
+admin_password  = "YOUR_ADMIN_PASSWORD"
+
+# Server Settings
+players = 16
+
+# Game Settings (Optional - defaults shown)
+# difficulty       = "None"           # None, Normal, Hard
+# exp_rate         = "1.000000"       # Experience multiplier
+# pal_capture_rate = "1.000000"       # Capture rate multiplier
+# death_penalty    = "All"            # None, Item, ItemAndEquipment, All

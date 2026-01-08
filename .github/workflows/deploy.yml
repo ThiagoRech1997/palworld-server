@@ -1,0 +1,77 @@
+name: Deploy Palworld Server
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'terraform/**'
+      - 'docker/**'
+      - 'scripts/**'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'Action to perform'
+        required: true
+        default: 'apply'
+        type: choice
+        options:
+          - apply
+          - plan
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.6.0
+
+      - name: Configure SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/palworld_rsa
+          chmod 600 ~/.ssh/palworld_rsa
+          ssh-keyscan -H ${{ secrets.SERVER_IP }} >> ~/.ssh/known_hosts 2>/dev/null || true
+
+      - name: Create terraform.tfvars
+        working-directory: terraform
+        run: |
+          cat > terraform.tfvars << EOF
+          server_ip            = "${{ secrets.SERVER_IP }}"
+          ssh_user             = "palworld"
+          ssh_private_key_path = "~/.ssh/palworld_rsa"
+          server_name          = "${{ vars.PALWORLD_SERVER_NAME }}"
+          server_password      = "${{ secrets.PALWORLD_PASSWORD }}"
+          admin_password       = "${{ secrets.PALWORLD_ADMIN_PASSWORD }}"
+          players              = ${{ vars.PALWORLD_MAX_PLAYERS || 16 }}
+          difficulty           = "${{ vars.PALWORLD_DIFFICULTY || 'None' }}"
+          EOF
+
+      - name: Terraform Init
+        working-directory: terraform
+        run: terraform init
+
+      - name: Terraform Plan
+        working-directory: terraform
+        run: terraform plan -out=tfplan
+
+      - name: Terraform Apply
+        if: github.event_name == 'push' || github.event.inputs.action == 'apply'
+        working-directory: terraform
+        run: terraform apply -auto-approve tfplan
+
+      - name: Output Connection Info
+        if: github.event_name == 'push' || github.event.inputs.action == 'apply'
+        working-directory: terraform
+        run: |
+          echo "========================================="
+          echo "Deployment Complete!"
+          echo "========================================="
+          terraform output
