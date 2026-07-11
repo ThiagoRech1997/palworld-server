@@ -205,6 +205,20 @@ Edite o `.env` na VPS ou as variáveis no Terraform:
 | `DEATH_PENALTY` | Penalidade de morte | All |
 | `PLAYERS` | Máximo de jogadores | 16 |
 
+### Novidades da versão 1.0
+
+| Variável | Descrição | Padrão |
+|----------|-----------|--------|
+| `ENABLE_VOICE_CHAT` | Chat de voz por proximidade | true |
+| `VOICE_CHAT_MAX_VOLUME_DISTANCE` | Distância de volume máximo da voz | 3000.0 |
+| `VOICE_CHAT_ZERO_VOLUME_DISTANCE` | Distância em que a voz deixa de ser ouvida | 15000.0 |
+| `CHAT_POST_LIMIT_PER_MINUTE` | Limite de mensagens de chat por minuto | 30 |
+| `IS_SHOW_JOIN_LEFT_MESSAGE` | Exibir mensagens de entrada/saída de jogadores | true |
+| `GUILD_REJOIN_COOLDOWN_MINUTES` | Cooldown para reentrar em uma guilda (minutos) | 0 |
+| `AUTO_TRANSFER_MASTER_CHECK_INTERVAL_SECONDS` | Intervalo de checagem para transferência automática de líder | 3600.0 |
+| `AUTO_TRANSFER_MASTER_THRESHOLD_DAYS` | Dias de inatividade do líder para transferência automática | 14 |
+| `MAX_GUILDS_PER_FRAME` | Guildas processadas por frame (performance) | 10 |
+
 Consulte a [documentação da imagem Docker](https://github.com/thijsvanloef/palworld-server-docker) para todas as opções.
 
 ## Recursos do Servidor
