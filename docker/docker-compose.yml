@@ -13,9 +13,12 @@ services:
       - PGID=1000
       - TZ=America/Sao_Paulo
       - PORT=8211
-      - PLAYERS=16
+      - PLAYERS=${PLAYERS:-16}
       - MULTITHREADING=true
-      - COMMUNITY=false
+      - COMMUNITY=${COMMUNITY:-false}
+      - PUBLIC_IP=${PUBLIC_IP:-}
+      - PUBLIC_PORT=${PUBLIC_PORT:-}
+      - CROSSPLAY_PLATFORMS=${CROSSPLAY_PLATFORMS:-(Steam)}
 
       # Server Identity (from .env)
       - SERVER_NAME=${SERVER_NAME}
