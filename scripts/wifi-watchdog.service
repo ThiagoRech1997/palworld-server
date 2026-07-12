@@ -1,0 +1,11 @@
+[Unit]
+Description=Watchdog do Wi-Fi RTL8821CE (recarrega driver se a rede morrer)
+After=NetworkManager.service
+
+[Service]
+ExecStart=/opt/palworld-host/wifi-watchdog.sh
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
