@@ -14,7 +14,8 @@ services:
       - TZ=America/Sao_Paulo
       - PORT=8211
       - PLAYERS=${PLAYERS:-16}
-      - MULTITHREADING=true
+      - ENABLE_PERF_THREADING_ARGS=true
+      - WORKER_THREADS_SERVER=12
       - COMMUNITY=${COMMUNITY:-false}
       - PUBLIC_IP=${PUBLIC_IP:-}
       - PUBLIC_PORT=${PUBLIC_PORT:-}
