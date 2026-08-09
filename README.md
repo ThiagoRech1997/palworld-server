@@ -203,7 +203,10 @@ Edite o `.env` na VPS ou as variáveis no Terraform:
 | `EXP_RATE` | Multiplicador de XP | 1.0 |
 | `PAL_CAPTURE_RATE` | Taxa de captura | 1.0 |
 | `DEATH_PENALTY` | Penalidade de morte | All |
-| `PLAYERS` | Máximo de jogadores | 16 |
+| `PLAYERS` | Máximo de jogadores | 8 |
+| `BASE_CAMP_MAX_NUM` | Máximo de bases no mundo | 128 |
+| `BASE_CAMP_MAX_NUM_IN_GUILD` | Máximo de bases por guilda | 16 |
+| `BASE_CAMP_WORKER_MAX_NUM` | Máximo de Pals trabalhando por base | 64 |
 
 ### Novidades da versão 1.0
 
