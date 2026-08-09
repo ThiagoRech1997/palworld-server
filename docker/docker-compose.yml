@@ -33,10 +33,13 @@ services:
       - AUTO_UPDATE_WARN_MINUTES=15
 
       # Auto Backups
+      # A cada 30 min: em 2026-07-26 um reset a quente zerou o save e o backup
+      # de 2h em 2h teria custado 24 min de progresso. O tarball tem ~840 KB e o
+      # backup leva ~2s, entao a frequencia maior e praticamente de graca.
       - BACKUP_ENABLED=true
-      - BACKUP_CRON_EXPRESSION=0 */2 * * *
+      - BACKUP_CRON_EXPRESSION=${BACKUP_CRON_EXPRESSION:-*/30 * * * *}
       - DELETE_OLD_BACKUPS=true
-      - OLD_BACKUP_DAYS=7
+      - OLD_BACKUP_DAYS=${OLD_BACKUP_DAYS:-7}
       - BACKUP_BEFORE_UPDATE=true
 
       # Auto Restart
@@ -61,6 +64,8 @@ services:
       - PLAYER_DAMAGE_RATE_DEFENSE=${PLAYER_DAMAGE_RATE_DEFENSE:-1.000000}
       - PLAYER_STOMACH_DECREASE_RATE=${PLAYER_STOMACH_DECREASE_RATE:-1.000000}
       - PLAYER_STAMINA_DECREASE_RATE=${PLAYER_STAMINA_DECREASE_RATE:-1.000000}
+      - PAL_STAMINA_DECREASE_RATE=${PAL_STAMINA_DECREASE_RATE:-1.000000}
+      - EQUIPMENT_DURABILITY_DAMAGE_RATE=${EQUIPMENT_DURABILITY_DAMAGE_RATE:-1.000000}
       - PLAYER_AUTO_HP_REGEN_RATE=${PLAYER_AUTO_HP_REGEN_RATE:-1.000000}
       - PLAYER_AUTO_HP_REGEN_RATE_IN_SLEEP=${PLAYER_AUTO_HP_REGEN_RATE_IN_SLEEP:-1.000000}
       - BUILD_OBJECT_DAMAGE_RATE=${BUILD_OBJECT_DAMAGE_RATE:-1.000000}
@@ -94,6 +99,10 @@ services:
       # Palworld 1.0 - Chat
       - CHAT_POST_LIMIT_PER_MINUTE=${CHAT_POST_LIMIT_PER_MINUTE:-30}
       - IS_SHOW_JOIN_LEFT_MESSAGE=${IS_SHOW_JOIN_LEFT_MESSAGE:-true}
+
+      # Palworld 1.0 - Caixa Global de Pals
+      - ALLOW_GLOBAL_PALBOX_EXPORT=${ALLOW_GLOBAL_PALBOX_EXPORT:-true}
+      - ALLOW_GLOBAL_PALBOX_IMPORT=${ALLOW_GLOBAL_PALBOX_IMPORT:-true}
 
       # Palworld 1.0 - Guildas (roles/permissoes reformulados)
       - GUILD_REJOIN_COOLDOWN_MINUTES=${GUILD_REJOIN_COOLDOWN_MINUTES:-0}
